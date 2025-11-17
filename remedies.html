@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Remedies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+</head>
+
+<style>
+  body {
+    background-color: rgb(181, 198, 178);
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar{
+  width:100%;
+  background:rgba(158, 225, 186, 0.795);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px; 
+  position: relative;
+  z-index:1000;
+}
+
+/* Default for laptops/PCs */
+.logo img {
+  height: 25vh;
+  margin-top: 5px;
+  margin-left: 10px;
+  transition: height 0.3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .logo img {
+    height: 10vh;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .logo img {
+    height: 8vh;
+  }
+}
+
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.nav-links a{
+  color:black;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:bisque;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-btn{
+  cursor:pointer;
+  color:black;
+  font-size:16px;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:#2f4f41;
+  top:30px;
+  left:0;
+  min-width:160px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.dropdown-content a{
+  display:block;
+  font-size: 16px;
+  padding:10px;
+  color:white;
+}
+
+.dropdown-content a:hover{
+  background:bisque;
+  color:#2f4f41;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+.signup-btn{
+  background:rgb(80, 186, 80);
+  color:#f7fbf9;
+  padding:8px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  white-space:nowrap;
+  border: 1px solid black;
+}
+
+.signup-btn:hover{
+  background:white;
+  color: black;
+}
+
+.menu-toggle{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:black;
+}
+
+.mobile-menu{
+  width:100%;
+  background:#2f4f41;
+  display:none;
+  flex-direction:column;
+  padding:15px;
+  gap:15px;
+  position:absolute;
+  top:70px;   
+  left:0;
+  z-index:999;
+}
+
+.mobile-dropdown{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mobile-dropdown a{
+  padding:8px 0;
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+}
+
+.mobile-dropdown a:hover{
+  color:bisque;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  .signup-btn{
+    margin-right:0;
+  }
+}
+     header {
+      background-color: #79ab8b; 
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 20px;
+      border: 3px solid rgb(5, 5, 5);
+    }
+
+    header h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #f0e6d2;
+    }
+    .remedies {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .remedy {
+      display: flex;
+      align-items: center;
+      background-color: #d6ecdf;
+      border-radius: 15px;
+      margin-bottom: 50px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      box-shadow: 0px 4px 24px black;
+    }
+
+    .remedy:hover {
+      transform: scale(1.01);
+    }
+
+    .remedy img {
+      width: 45%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .remedy-content {
+      padding: 25px;
+      flex: 1;
+    }
+
+    .remedy-content h2 {
+      color: #3b5d47;
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .remedy-content p {
+      line-height: 1.7;
+      font-size: 16px;
+      color: #4a4a4a;
+    }
+
+
+    .remedy:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    
+    @media (max-width: 768px) {
+      .remedy {
+        flex-direction: column;
+      }
+      .remedy img {
+        width: 100%;
+        height: 250px;
+      }
+    }
+     footer {
+      background: #f8f8f8;
+      color: #333;
+      width: 100%;
+    }
+
+    /* Newsletter Section */
+    .newsletter {
+      background:  #79ab8b;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter span {
+      color: #ffb100;
+      font-weight: 600;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 12px 15px;
+      border: none;
+      width: 300px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #009688;
+    }
+
+    /* Footer Content - One Line */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+      }
+</style>
+
+
+<body>
+   <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo"><img  src="./bg removed logo.png" alt=""></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <span class="dropdown-btn">Products ▾</span>
+        <div class="dropdown-content">
+          <a href="shampo&conditioner.html">Shampoos</a>
+          <a href="shampo&conditioner.html">Conditioners</a>
+          <a href="hairoil&serum.html">Hair Oils</a>
+          <a href="hairoil&serum.html">Serums</a>
+          <a href="haircream&mask.html">Masks</a>
+          <a href="straightener&dryer.html">Dryers</a>
+          <a href="haircream&mask.html">Creams</a>
+          <a href="caps&massagers.html">Spa caps</a>
+          <a href="caps&massagers.html">Massagers</a>
+          <a href="curler&heatprotectantspray.html">Heat Protectant Sprays</a>
+          <a href="brands.html">Top selling product</a>
+
+
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+       <a href="remedies.html">Home Remedies</a>
+    </div>
+
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </nav>
+
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+
+    <div class="mobile-dropdown">
+    
+      <a href="shampo&conditioner.html">Shampoos & Conditioners</a>
+      <a href="haircream&mask.html">Hair masks and creams</a>
+      <a href="hairoil&serum.html">Hair Oils & serums</a>
+      <a href="straightener&dryer.html">Hair straightener & Dryer</a>
+      <a href="curler&heatprotectantspray.html">Hair Protectant Spray & Curler</a>
+      <a href="caps&massagers.html">Hair massager & Spa caps</a>
+      <a href="brands.html">Top selling Brands</a>
+
+    </div>
+    <a href="remedies.html" style="color: white;">Home Remedies</a>
+    <a href="#contact" style="color: white;">Contact</a>
+    <a href="#about" style="color: white;">About Us</a>
+  </div>
+  <!-- heading -->
+   <header>
+    <h1>Natural Home Remedies</h1>
+    <p>Discover gentle, effective solutions for healthy, beautiful hair</p>
+  </header>
+
+<!-- remedies -->
+<section class="remedies">
+
+
+    <div class="remedy" id="Homeremedies">
+      <img src="./grey hair.jpg" alt="Gray Hair Remedy">
+      <div class="remedy-content">
+        <h2>🌿 Remedy for Gray Hair</h2>
+        <p>
+          Mix equal parts of coconut oil and curry leaves paste, warm it slightly, and massage into your scalp. 
+          Leave it for 30 minutes before washing. The antioxidants and nutrients in curry leaves help restore natural pigment and prevent premature graying.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./hair loss.jpg" alt="Hair Loss Remedy">
+      <div class="remedy-content">
+        <h2>🍃 Remedy for Hair Loss</h2>
+        <p>
+          Combine aloe vera gel with a few drops of castor oil. Apply the mixture to your scalp and roots. 
+          Leave it for an hour before rinsing with mild shampoo. Aloe vera soothes the scalp while castor oil boosts growth and strengthens follicles.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./frizzyhair.jpg" alt="Dry Hair Remedy">
+      <div class="remedy-content">
+        <h2>🥥 Remedy for Dry and Frizzy Hair</h2>
+        <p>
+          Mix honey with warm coconut oil and apply it evenly to your hair. Cover with a warm towel and leave it for 20 minutes.
+          Rinse gently. This blend restores moisture, softness, and shine naturally.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./dandruff.jpg" alt="Dandruff Remedy">
+      <div class="remedy-content">
+        <h2>🍋 Remedy for Dandruff</h2>
+        <p>
+          Mix fresh lemon juice with a bit of yogurt and massage gently into your scalp. Leave it for 15 minutes before rinsing. 
+          Lemon helps balance scalp pH while yogurt provides deep hydration and flake control.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./split ends.jpg" alt="Split Ends Remedy">
+      <div class="remedy-content">
+        <h2>🌸 Remedy for Split Ends</h2>
+        <p>
+          Blend papaya pulp with yogurt and apply it from roots to ends. Leave it on for 30 minutes before washing with lukewarm water. 
+          The enzymes in papaya nourish damaged ends and make hair smoother.
+        </p>
+      </div>
+    </div>
+
+    <div class="remedy">
+      <img src="./oily scalp.jpeg" alt="Oily Scalp Remedy">
+      <div class="remedy-content">
+        <h2>🌾 Remedy for Oily Scalp</h2>
+        <p>
+          Mix two tablespoons of apple cider vinegar with one cup of water. After shampooing, pour this mixture on your scalp and rinse lightly.
+          It removes excess oil and restores the natural scalp balance.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./thin hair.jpg" alt="Thin Hair Remedy">
+      <div class="remedy-content">
+        <h2>🌼 Remedy for Thin Hair</h2>
+        <p>
+          Make a mask using egg yolk and olive oil. Apply to your scalp and leave for 20 minutes before washing. 
+          The protein in egg yolk strengthens hair strands and promotes volume.
+        </p>
+      </div>
+    </div>
+
+    <div class="remedy">
+      <img src="./itchy scalp.jpg" alt="Itchy Scalp Remedy">
+      <div class="remedy-content">
+        <h2>🍀 Remedy for Itchy Scalp</h2>
+        <p>
+          Combine tea tree oil with coconut oil and gently massage into your scalp. Leave it for 20 minutes before rinsing. 
+          Tea tree oil has antibacterial properties that soothe itching and reduce irritation.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./hair growth.jpg" alt="Hair Growth Remedy">
+      <div class="remedy-content">
+        <h2>🌱 Remedy for Hair Growth</h2>
+        <p>
+          Blend onion juice with a teaspoon of coconut oil and apply it to your scalp. Leave it for 30 minutes before rinsing with a mild shampoo. 
+          Onion juice boosts collagen production and stimulates healthy hair growth.
+        </p>
+      </div>
+    </div>
+
+     <div class="remedy">
+      <img src="./damagedhair.jpg" alt="Hair Growth Remedy">
+      <div class="remedy-content">
+        <h2>🌱 Remedy for Hair Growth</h2>
+        <p>
+          Blend onion juice with a teaspoon of coconut oil and apply it to your scalp. Leave it for 30 minutes before rinsing with a mild shampoo. 
+          Onion juice boosts collagen production and stimulates healthy hair growth.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+   <footer>
+    <!-- footer starting -->
+    <div class="newsletter" id="about">
+      <h2>Sign Up For Newsletters</h2>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+
+   <!-- Footer Content (All in One Line) -->
+   <div class="footer-content">
+    <!-- Contact -->
+    <div class="footer-col contact" id="contact">
+      <h1 style="color: #00796b;font-family: cursive; font-weight: bold; bottom: 30px;">LushLocks</h1>
+      <p><strong>Address:</strong> Aptech Education Center, Garden Branch</p>
+      <p><strong>Phone:</strong>(+92) 01 2345 6789</p>
+      <p><strong>Hours:</strong> 10:00am - 12:00pm, Mon - Sat</p>
+      <div class="socials">
+        <i class="fa-brands fa-square-facebook" style="color: rgb(32, 93, 163)"></i>
+        <i class="fab fa-twitter" style="color: rgb(32, 93, 163)"></i>
+        <i class="fab fa-instagram" style="color: rgb(91, 6, 91)"></i>
+        <i class="fab fa-pinterest" style="color: red"></i>
+        <i class="fab fa-youtube" style="color:red"></i>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Delivery Information</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- My Account -->
+    <div class="footer-col">
+      <h3>My Account</h3>
+      <ul>
+        <li><a href="#">Sign In</a></li>
+        <li><a href="#">View Cart</a></li>
+        <li><a href="#">My Wishlist</a></li>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+
+    <!-- Install App -->
+    <div class="footer-col">
+      <h3>Install App</h3>
+      <p>From App Store or Google Play</p>
+      <div class="app-buttons">
+        <img src="./app store.png" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="App Store">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+      </div>
+      <p>Secured Payment Gateways</p>
+      <div class="payments">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+  © 2025. LushLocks LL — Your Trusted Partner for Hair Care Solutions and Styling Innovation.
+
+  </div>
+</footer>
+  </footer>
+
+
+
+
+
+
+
+ <script>
+   function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+  </script>
+
+
+
+  
+</body>
+</html>

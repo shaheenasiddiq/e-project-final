@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+  
+    <style>
+      body {
+    background-color: rgb(181, 198, 178);
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar{
+  width:100%;
+  background:rgba(158, 225, 186, 0.795);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px; 
+  position: relative;
+  z-index:1000;
+}
+
+/* Default for laptops/PCs */
+.logo img {
+  height: 25vh;
+  margin-top: 5px;
+  margin-left: 10px;
+  transition: height 0.3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .logo img {
+    height: 10vh;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .logo img {
+    height: 8vh;
+  }
+}
+
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.nav-links a{
+  color:black;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:bisque;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-btn{
+  cursor:pointer;
+  color:black;
+  font-size:16px;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:#2f4f41;
+  top:30px;
+  left:0;
+  min-width:160px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.dropdown-content a{
+  display:block;
+  font-size: 16px;
+  padding:10px;
+  color:white;
+}
+
+.dropdown-content a:hover{
+  background:bisque;
+  color:#2f4f41;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+.signup-btn{
+  background:rgb(80, 186, 80);
+  color:#f7fbf9;
+  padding:8px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  white-space:nowrap;
+  border: 1px solid black;
+}
+
+.signup-btn:hover{
+  background:white;
+  color: black;
+}
+
+.menu-toggle{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:black;
+}
+
+.mobile-menu{
+  width:100%;
+  background:#2f4f41;
+  display:none;
+  flex-direction:column;
+  padding:15px;
+  gap:15px;
+  position:absolute;
+  top:70px;   
+  left:0;
+  z-index:999;
+}
+
+.mobile-dropdown{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mobile-dropdown a{
+  padding:8px 0;
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+}
+
+.mobile-dropdown a:hover{
+  color:bisque;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  .signup-btn{
+    margin-right:0;
+  }
+}
+/* Banner images */
+.imgremington, .imghair, .benefit img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Product cards container */
+.container.d-flex {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Product card */
+.card {
+    width: 18rem;
+    background-color: #d1e6db;
+    box-shadow: 1px 1px 0px 1px #333434;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+    z-index: 1;
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.card-body {
+   height: auto; 
+   background-color: rgb(253, 241, 223); }
+
+/* Add to Cart Button */
+.btn-danger {
+    border-radius: 10%;
+    font-size: 1rem;
+    font-family: cursive;
+    background-color: #038d76;
+    width: 100%;
+}
+.btn-danger:hover {
+   opacity: 0.9;
+    transform: scale(1.05); }
+
+/* Newsletter Section */
+    .newsletter {
+      background: seagreen;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter span {
+      color: #ffb100;
+      font-weight: 600;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 12px 15px;
+      border: none;
+      width: 300px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #009688;
+    }
+
+      /* Footer Content - One Line */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+
+
+    </style>
+</head>
+<body>
+   
+  <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo"><img  src="./bg removed logo.png" alt=""></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <span class="dropdown-btn">Products ▾</span>
+        <div class="dropdown-content">
+          <a href="shampo&conditioner.html">Shampoos</a>
+          <a href="shampo&conditioner.html">Conditioners</a>
+          <a href="hairoil&serum.html">Hair Oils</a>
+          <a href="hairoil&serum.html">Serums</a>
+          <a href="haircream&mask.html">Masks</a>
+          <a href="straightener&dryer.html">Dryers</a>
+          <a href="haircream&mask.html">Creams</a>
+          <a href="caps&massagers.html">Spa caps</a>
+          <a href="caps&massagers.html">Massagers</a>
+          <a href="curler&heatprotectantspray.html">Heat Protectant Sprays</a>
+          <a href="brands.html">Top selling product</a>
+
+
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+       <a href="remedies.html">Home Remedies</a>
+    </div>
+
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </nav>
+
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+
+    <div class="mobile-dropdown">
+    
+      <a href="shampo&conditioner.html">Shampoos & Conditioners</a>
+      <a href="haircream&mask.html">Hair masks and creams</a>
+      <a href="hairoil&serum.html">Hair Oils & serums</a>
+      <a href="straightener&dryer.html">Hair straightener & Dryer</a>
+      <a href="curler&heatprotectantspray.html">Hair Protectant Spray & Curler</a>
+      <a href="caps&massagers.html">Hair massager & Spa caps</a>
+      <a href="brands.html">Top selling Brands</a>
+
+    </div>
+    <a href="remedies.html" style="color: white;">Home Remedies</a>
+    <a href="#contact" style="color: white;">Contact</a>
+    <a href="#about" style="color: white;">About Us</a>
+  </div>
+
+  <!-- banners -->
+  <section class="banner mt-5 " id="remington-banner">
+    <div class="loreal">
+        <img class="imgremington" src="./remington2.jpg" alt="">
+    </div>
+  </section>
+<div class="container d-flex justify-content-between mt-5">
+        <!-- first -->
+    <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro1.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON S8500 HAIR STRAIGHTENER SHINE THERAPY<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>75 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:13,999.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+ <!-- second -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro2.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON CB7400 HAIR STRAIGHT BRUSH<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-light fa-star"></i> 186 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:13,080.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+ <!-- third -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro3.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON S9100 HAIR STRAIGHTENER PROLUXE<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:18,445.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- fourth -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro4.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Remington Proluxe Midnight Wide Plate Hair Straightener S9150B<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>80 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:30,940.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- FIFTH -->
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro5.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON D6090 2200W COLOUR PROTECT HAIR DRYER<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>233 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:10,455.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- sixth -->
+<div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro6.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON D5216 SHINE THERAPY HAIR DRYER<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>333 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:14,145.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- seventh -->
+<div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro7.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON D5219 YOUR STYLE HAIR DRYER KIT<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>169 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:17,220.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- eighth -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+      <img style="background-color: #9d9c77;" src="./remington pro8.webp" class="img" alt="...">
+      <div class="card-body">
+        <p style="font-size:10px;">REMINGTON D9096 HAIR DRYER SILK CERAMIC 2400W<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews</p>
+        <p style="font-size: 14px;font-weight: bold;">price:20,295.00/-only</p>
+       <button class="btn btn-danger">Add to Cart</button>
+      </div>
+    </div>
+<!-- nine-->
+  <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro9.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON D7777 AIR 3D HAIR DRYER<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>152 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:40,590.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- ten-->
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro10.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON COCONUT SMOOTH HAIR CURLING WAND CI5901<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>50 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:12,915.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- eleven -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro11.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON CERAMIC CRIMP CREPE HAIR STRAIGHTENER-S3580<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>72 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:14,040.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- twelve -->
+
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro12.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON CI96 SILK CURLING WAND<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>202 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:15,990.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+<div class="container d-flex justify-content-between mt-5">
+        <!-- thirteen -->
+    <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img style="background-color: #ccc;" src="./remington pro13.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Remington Multistyle Interchangable Styler 5 in 1 AS8670<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>75 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:19,680.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+ <!-- fourteen -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro14.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON BLOW DRY AND STYLE CARING 1000W ROTATING AIRSTYLER-AS7580<br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-light fa-star"></i> 186 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:20,910.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+ <!-- fifteen -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro15.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON PROLUXE 4-IN-1 ADJUSTABLE WAVER - CI91AW<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:20,295.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+<div class="container d-flex justify-content-between mt-5">
+<!-- sixteen-->
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro16.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON GROOM KIT PERSONAL GROOMER PG6130<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>50 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:12,300.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- seveteen -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro17.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON MB7000 T-SERIES ULTIMATE PRECISION TRIMMER<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>72 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:20,910.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- eighteen -->
+
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./remington pro18.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">REMINGTON H5670 JUMBO CURLS HEATED ROLLERS<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>202 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:14,145.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+</div>
+  <section class="banner2 mt-5 " id="hair-banner">
+    <div class="hairtype">
+        <img class="imghair" src="./remington4.jpg" alt="">
+    </div>
+    <div class="container-fluid benefit">
+<img  src="./benefits banner.png" alt="">
+</div>
+  </section>
+
+  <div class="info-remington">
+    <h5>Salon Styling Made Easy: Explore the Remington Range in Pakistan at LushLocks</h5>
+<p>Remington is a global leader in innovative hair styling tools, trusted by professionals and beauty lovers alike. Known for combining cutting-edge technology with user-friendly design, Remington makes it easy to achieve salon-perfect results at home. At LushLocks Pakistan, we offer a complete range of Remington products — from powerful hair dryers to sleek straighteners and voluminous curlers — so you can create any look with confidence and ease. Experience professional-quality styling right in your own hands.</p>
+<h5>Remington Hair Styling Tools Pakistan – Precision Meets Performance</h5>
+<p>Whether you want smooth, glossy strands or bouncy, defined curls, the Remington hair styling tools Pakistan lineup has something for every style. Each product is engineered with advanced ceramic, ionic, or thermal technology to protect your hair from damage while enhancing shine and smoothness. From straighteners that glide effortlessly through your hair to dryers that reduce frizz and enhance volume — Remington tools are built to perform, protect, and perfect.</p> 
+<h5>Remington Haircare Accessories Pakistan – Professional Results at Home</h5>
+<p>With LushLocks, achieving your favorite salon look is just a click away. We proudly bring you authentic Remington products Pakistan — straighteners, curlers, dryers, and grooming essentials — all designed to make styling faster, safer, and more effective. Whether you’re getting ready for work, an event, or a casual day out, Remington helps you style confidently and effortlessly every time.</p>
+</div>
+<!-- Newsletter -->
+    <div class="newsletter mt-5">
+      <h2>Sign Up For Newsletters</h2>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+   <!-- Footer Content (All in One Line) -->
+    <div class="footer-content">
+      <!-- Contact -->
+      <div class="footer-col contact" id="contact">
+        <h1 style="color: #00796b;font-family: cursive; font-weight: bold; bottom: 30px;">LushLocks</h1>
+        <p><strong>Address:</strong> Aptech Education Center, Garden Branch</p>
+        <p><strong>Phone:</strong>(+92) 01 2345 6789</p>
+        <p><strong>Hours:</strong> 10:00am - 12:00pm, Mon - Sat</p>
+        <div class="socials">
+          <i class="fa-brands fa-square-facebook" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-twitter" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-instagram" style="color: rgb(91, 6, 91)"></i>
+          <i class="fab fa-pinterest" style="color: red"></i>
+          <i class="fab fa-youtube" style="color:red"></i>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Delivery Information</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- My Account -->
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="#">Sign In</a></li>
+          <li><a href="#">View Cart</a></li>
+          <li><a href="#">My Wishlist</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Install App -->
+      <div class="footer-col">
+        <h3>Install App</h3>
+        <p>From App Store or Google Play</p>
+        <div class="app-buttons">
+          <img src="./app store.png" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="App Store">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+        </div>
+        <p>Secured Payment Gateways</p>
+        <div class="payments">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom" style="background-color: #d9dada;">
+    © 2025. LushLocks LL — Your Trusted Partner for Hair Care Solutions and Styling Innovation.
+
+    </div>
+  </footer>
+    </footer>
+
+
+
+
+   <script>
+   function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+  </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

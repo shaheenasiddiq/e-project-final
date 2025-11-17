@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: rgb(167, 228, 167);
+            padding: 10px;
+        }
+
+        .loginform{
+            width: 380px;
+            background-color: rgb(233, 227, 227);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 8px 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .head{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .userinput{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 15px 0;
+            border: 1px solid rgb(3, 75, 81);
+            border-radius: 6px;
+            transition: 0.2s ease-in-out;
+        }
+
+        .userinput:hover{
+            box-shadow: 0 0 10px gray;
+        }
+
+        .span{
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .btn{
+            width: 100%;
+            padding: 12px;
+            background-color: rgb(104, 195, 134);
+            color: black;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(0,0,0,0.6);
+            margin-top: 10px;
+        }
+
+        .btn:hover{
+            background: rgb(76, 191, 95);
+        }
+
+        .link{
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: black;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* 📱 Responsive for mobile */
+        @media (max-width: 480px){
+            .loginform{
+                width: 100%;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 768px){
+            .loginform{
+                width: 70%;
+            }
+        }
+    </style>
+</head>
+<body>
+     <div class="loginform">
+
+        <h1 class="head">LOGIN</h1>
+
+        <label for="email" id="label">Email:</label>
+        <br>
+        <input type="text" class="userinput" id="email" placeholder="Enter Email" required>
+        <br>
+        <label for="password" id="label">Password:</label>
+        <br>
+        <input type="password" class="userinput" id="password" placeholder="Enter Password" required>
+        <br>
+        <span class="span">Show password<input type="checkbox" id="cb"></span>
+        <br>
+        <button onclick="login()" class="btn" id="btn">Login</button>
+        <br>
+        <a class="link" href="signup.html">Don't have an account</a>
+        
+    </div>
+
+    <script src="signup.js"></script>
+</body>
+</html>

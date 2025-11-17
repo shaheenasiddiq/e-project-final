@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUSHLOCKS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<style>
+body{
+    background-color:rgb(247, 233, 215);
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Navbar */
+.navbar{
+  width:100%;
+  background:rgba(158, 225, 186, 0.795);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px; 
+  position: relative;
+  z-index:1000;
+}
+
+/* Default for laptops/PCs */
+.logo img {
+  height: 25vh;
+  margin-top: 5px;
+  margin-left: 10px;
+  transition: height 0.3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .logo img {
+    height: 10vh;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .logo img {
+    height: 8vh;
+  }
+}
+
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.nav-links a{
+  color:black;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:bisque;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-btn{
+  cursor:pointer;
+  color:black;
+  font-size:16px;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:#2f4f41;
+  top:30px;
+  left:0;
+  min-width:160px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.dropdown-content a{
+  display:block;
+  font-size: 16px;
+  padding:10px;
+  color:white;
+}
+
+.dropdown-content a:hover{
+  background:bisque;
+  color:#2f4f41;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+.signup-btn{
+  background:rgb(80, 186, 80);
+  color:#f7fbf9;
+  padding:8px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  white-space:nowrap;
+  border: 1px solid black;
+}
+
+.signup-btn:hover{
+  background:white;
+  color: black;
+}
+
+.menu-toggle{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:black;
+}
+
+.mobile-menu{
+  width:100%;
+  background:#2f4f41;
+  display:none;
+  flex-direction:column;
+  padding:15px;
+  gap:15px;
+  position:absolute;
+  top:70px;   
+  left:0;
+  z-index:2000; /* FIXED */
+}
+
+
+.mobile-dropdown{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mobile-dropdown a{
+  padding:8px 0;
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+}
+
+.mobile-dropdown a:hover{
+  color:bisque;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  .signup-btn{
+    margin-right:0;
+  }
+}
+/* Banner Container */
+.banner-container {
+  position: relative; /* so the button can be positioned relative to banner */
+  width: 100%;
+  margin: 30px 0;
+  overflow: hidden;
+}
+
+/* Banner Image */
+.banner {
+  width: 100%;
+  height: 40vh;
+  object-fit: cover; 
+  display: block;
+  border-radius: 10px;
+  box-shadow: 2px 2px 2px 2px #266033;
+}
+
+/* Button on Banner */
+.btnbanner {
+  position: absolute; 
+  bottom: 3%;      
+  left: 50%;          
+  transform: translateX(-50%);
+  background-color: #266033;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+  z-index: 10;
+}
+
+.btnbanner:hover {
+  background-color: #ebe7e8;
+  color: black;
+}
+
+/* Responsive for Tablets */
+@media (max-width: 768px) {
+  .banner {
+    height: 30vh; 
+  }
+  .btnbanner {
+    padding: 10px 25px;
+    font-size: 14px;
+    bottom: 2%;
+  }
+}
+
+/* Responsive for Mobile */
+@media (max-width: 480px) {
+  .banner {
+    height: 25vh; 
+  }
+  .btnbanner {
+    padding: 8px 20px;
+    font-size: 12px;
+    bottom: 3%;
+  }
+}
+
+ .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+      }
+      /* Header Section */
+    .section1 {
+      background: linear-gradient(to right, #2e8b57, #3cb371);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .section1 h2 {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .section1 p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    /* Contact Section */
+    .section-1 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      padding: 50px 8%;
+    }
+
+    .details {
+      flex: 1 1 45%;
+      max-width: 500px;
+    }
+
+    .details span {
+      color: gray;
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+
+    .details h2 {
+      margin: 8px 0;
+      font-size: 1.7rem;
+      color: #2e8b57;
+      font-weight: 600;
+    }
+
+    .details h3 {
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+
+    .icons li {
+      list-style: none;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .icons .fa {
+      margin-right: 10px;
+      color: #2e8b57;
+      font-size: 1.1rem;
+    }
+
+    /* Map */
+    .map {
+      flex: 1 1 45%;
+      max-width: 600px;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 350px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .section-1 {
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 6%;
+      }
+      .details, .map {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+      .map iframe {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section1 {
+        padding: 40px 15px;
+      }
+      .section1 h2 {
+        font-size: 1.7rem;
+      }
+      .section-1 {
+        padding: 20px 5%;
+      }
+      .container {
+        margin: 30px 15px;
+        padding: 25px 20px;
+      }}
+
+
+       /* Newsletter Section */
+    .newsletter {
+      background: seagreen;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter span {
+      color: #ffb100;
+      font-weight: 600;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 12px 15px;
+      border: none;
+      width: 300px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #009688;
+    }
+      /* Footer Content - One Line */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+      }
+       /* MOBILE FRIENDLY FIXES */
+@media (max-width: 600px) {
+
+  /* Newsletter section */
+  .newsletter h2 {
+    font-size: 1.4rem;
+  }
+  .newsletter p {
+    font-size: 0.85rem;
+  }
+  .newsletter input[type="email"] {
+    width: 100%;
+  }
+  .newsletter button {
+    width: 100%;
+  }
+
+  /* Footer main container */
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 5%;
+  }
+
+  .footer-col {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  .footer-col h3 {
+    font-size: 1.5rem;
+  }
+
+  /* App store & payments images center aligned */
+  .app-buttons,
+  .payments {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .app-buttons img,
+  .payments img {
+    margin: 10px auto;
+  }
+
+  /* Social icons center */
+  .socials {
+    display: flex;
+    justify-content: center;
+  }
+}
+   /* product category */
+
+.p-3 {
+  position: relative; 
+}
+
+/* Product category image */
+.img {
+  width: 100%;
+  height: 25vh; 
+  border-radius: 10px;
+  box-shadow: 0px 2px 20px #161716;
+  object-fit: cover; 
+  transition: transform 0.5s ease;
+  display: block;
+ margin-top: 25px;
+}
+
+
+.btn {
+  position: absolute;
+    bottom: -40px;  
+  left: 50%;           
+  transform: translateX(-50%);
+  background-color: white;
+  padding: 10px 25px;
+  border: 1px solid black;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+/* Hover effect */
+.btn:hover {
+  background-color: #2E8B57;
+  color: white;
+  transform: translateX(-50%) scale(1.05);
+  opacity: 0.9;
+}
+
+/* Responsive adjustments */
+
+/* Medium devices (tablets) */
+@media (max-width: 1102px) {
+  .img {
+    width: 100%;
+    height: 22vh;
+  }
+  .btn {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+}
+
+/* Small devices (mobile) */
+@media (max-width: 768px) {
+  .img {
+    width: 100%;
+    height: 18vh;
+  }
+  .btn {
+    padding: 6px 15px;
+    font-size: 12px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .img {
+    width: 100%;
+    height: 16vh;
+  }
+  .btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+}
+
+  .h1{
+   display: flex;
+  justify-content: flex-start; 
+  margin-left: 40px; 
+  color: #0b0c0b;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: bold;
+    
+  }
+   a{
+    text-decoration: none;
+   }
+   img{
+    width: 100%;
+    height: 15vh;
+   }
+
+   /* about us para */
+
+    .about-banner {
+    position: relative;
+    background-image: url('./about\ us.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    margin-bottom: 50px;
+  }
+
+  
+  .about-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  
+  .about-content {
+    max-width: 800px;
+  }
+
+  .about-content h2 {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .about-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  .about-content button {
+    background-color: #266033;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+  }
+
+  .about-content button:hover {
+    background-color: #ebe7e8;
+    color: black;
+  }
+
+  
+  @media (max-width: 768px) {
+    .about-banner {
+      height: 350px;
+    }
+    .about-content h2 {
+      font-size: 30px;
+    }
+    .about-content p {
+      font-size: 16px;
+    }
+  }
+   /* one line title */
+   .oneliner {
+      display: flex;
+      justify-content: center;
+      background-color: rgba(91, 177, 141, 0.929);
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* carousel */
+    #home img{
+      width: 100%;
+      object-fit: cover;
+      height: 500px;
+    }
+/* Auto Slide */
+.auto-slide {
+  width: 100%;
+  overflow: hidden;
+  background-color: rgb(0, 3, 1);
+  color: white;
+  height: 5vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 10px; 
+}
+
+.track {
+  display: flex;
+  white-space: nowrap;
+  animation: slide 12s linear infinite;
+  font-size: 16px;
+  gap: 60px;
+}
+
+@keyframes slide {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@media (max-width: 768px) {
+  .track {
+    font-size: 14px;
+    gap: 40px; 
+    animation-duration: 15s; 
+  }
+}
+
+@media (max-width: 480px) {
+  .auto-slide {
+    height: 6vh; 
+  }
+  .track {
+    font-size: 12px;
+    gap: 30px; 
+    animation-duration: 18s; 
+  }
+}
+
+/* Footer Responsive */
+@media (max-width:900px){
+  .footer-content{
+    flex-direction:column;
+    text-align:center;
+  }
+  .footer-col{
+    flex:1 1 100%;
+    margin-bottom:20px;
+  }
+}
+
+/* Oneliner Responsive */
+@media (max-width:600px){
+  .oneliner{
+    font-size:0.85rem;
+    padding:5px;
+  }
+  .carousel-item img{
+    height:40vh;
+  }
+  .banner{
+    height:30vh;
+  }
+  .about-content h2{
+    font-size:2rem;
+  }
+  .about-content p{
+    font-size:0.9rem;
+  }
+  .btnbanner{
+    padding:8px 20px;
+    font-size:14px;
+  }
+  .img{
+    height:20vh;
+  }
+  .btn{
+    padding:5px 10px;
+    font-size:14px;
+  }
+}
+img {
+    width: 100%;
+    height: 15vh;
+}
+
+/* Banner Text: OFF */
+.off {
+    position: absolute;
+    top: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 5vw; 
+    animation: blink 3s infinite;
+    font-weight: 800;
+}
+
+/* Blink animation */
+@keyframes blink {
+    0% {
+        opacity: 1;
+        color: rgb(43, 203, 104);
+    }
+    50% {
+        opacity: 1;
+        color: rgb(10, 10, 10);
+    }
+    100% {
+        opacity: 1;
+        color: rgb(43, 203, 104);
+    }
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .off {
+        font-size: 9vw;
+        top: 1%;
+    }
+    
+}
+
+@media (max-width: 480px) {
+    .off {
+        font-size: 14vw;
+        top: 0;
+    }
+  
+}
+
+</style>
+
+
+</head>
+<body>
+  <div>
+    <img class="mt-1" src="./banner animation.png" alt="">
+    <h1 class="off">50% OFF</h1>
+   
+  </div>
+   <div class="auto-slide">
+  <div class="track">
+    <p style="font-size: 12px;">✨Welcome to LushLocks,your ultimate destination for everything your hair </p><br>
+    <p style="font-size: 12px;">✨ ENJOY FREE DELIVERY ON ORDERS ABOVE RS 1,000 SHOPPING</p>
+
+    <!-- duplicated for smooth loop -->
+     <p style="font-size: 12px;">✨Welcome to LushLocks,your ultimate destination for everything your hair </p><br>
+    <p style="font-size: 12px;">✨ ENJOY FREE DELIVERY ON ORDERS ABOVE RS 1,000 SHOPPING</p>
+  </div>
+</div>
+
+   <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo"><img  src="./bg removed logo.png" alt=""></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <span class="dropdown-btn">Products ▾</span>
+        <div class="dropdown-content">
+          <a href="shampo&conditioner.html">Shampoos</a>
+          <a href="shampo&conditioner.html">Conditioners</a>
+          <a href="hairoil&serum.html">Hair Oils</a>
+          <a href="hairoil&serum.html">Serums</a>
+          <a href="haircream&mask.html">Masks</a>
+          <a href="straightener&dryer.html">Dryers</a>
+          <a href="haircream&mask.html">Creams</a>
+          <a href="caps&massagers.html">Spa caps</a>
+          <a href="caps&massagers.html">Massagers</a>
+          <a href="curler&heatprotectantspray.html">Heat Protectant Sprays</a>
+          <a href="brands.html">Top selling product</a>
+
+
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+       <a href="remedies.html">Home Remedies</a>
+    </div>
+
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </nav>
+
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+
+    <div class="mobile-dropdown">
+    
+      <a href="shampo&conditioner.html">Shampoos & Conditioners</a>
+      <a href="haircream&mask.html">Hair masks and creams</a>
+      <a href="hairoil&serum.html">Hair Oils & serums</a>
+      <a href="straightener&dryer.html">Hair straightener & Dryer</a>
+      <a href="curler&heatprotectantspray.html">Hair Protectant Spray & Curler</a>
+      <a href="caps&massagers.html">Hair massager & Spa caps</a>
+      <a href="brands.html">Top selling Brands</a>
+
+    </div>
+    <a href="remedies.html" style="color: white;">Home Remedies</a>
+    <a href="#contact" style="color: white;">Contact</a>
+    <a href="#about" style="color: white;">About Us</a>
+  </div>
+ <!-- oneliner -->
+  <div>
+    <h1 class="oneliner">"Where beauty meets nature – your hair’s best friend."</h1>
+  </div>
+
+<!-- Carousel -->
+   <div id="home">
+  <div id="carouselExampleCaptions" class="carousel slide mt-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="./1.png" class="d-block w-100">
+      </div>
+      <div class="carousel-item">
+        <img src="./2.png" class="d-block w-100" >
+      </div>
+      <div class="carousel-item">
+        <img src="./image 3.png" class="d-block w-100">
+      </div>
+      <div class="carousel-item">
+        <img src="./img4.png" class="d-block w-100">
+      </div>
+      <div class="carousel-item">
+        <img src="./5.png" class="d-block w-100">
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+  </div>
+
+<!-- product banner -->
+<div class="container-fluid banner-container">
+  <img class="banner" src="./banner.png" alt="Banner">
+  <a href="brands.html"><button class="btnbanner">Shop Now</button></a>
+</div>
+<!-- product categories -->
+ <div class="container-fluid mt-2" id="Products" ></div>
+ <h1 class="h1">Shop By Categories</h1>
+  <div class="row g-2" >
+    <div class="col-12 col-md-6">
+      <div class="p-3" >
+        <img class="img" src="./Screenshot 2025-10-24 050318.png" alt="">
+         <a href="shampo&conditioner.html"><button class="btn">Shop now</button></a>
+      </div>
+    </div >
+    <div class="col-12 col-md-6">
+      <div class="p-3">
+        <img class="img" src="./Screenshot 2025-10-24 042609.png" alt="">
+        <a href="hairoil&serum.html"> <button class="btn">Shop now</button></a>
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="p-3">
+        <img class="img" src="./Screenshot 2025-10-24 044359.png" alt="">
+        <a href="haircream&mask.html"><button class="btn">Shop now</button></a>
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="p-3">
+        <img class="img" src="./dryer.png" alt="">
+        <a href="straightener&dryer.html"><button class="btn">Shop now</button></a>
+      </div>
+      </div>
+       <div class="col-12 col-md-6">
+      <div class="p-3">
+        <img class="img" src="./hair curler and spray.png" alt="">
+         <a href="curler&heatprotectantspray.html"><button class="btn">Shop now</button></a>
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="p-3">
+        <img class="img" src="./hair spa red.png" alt="">
+         <a href="caps&massagers.html"><button class="btn">Shop now</button></a>
+
+      </div>
+
+</div>
+  <!-- about us -->
+
+<section class="about-banner mt-5" id="about">
+  <div class="about-overlay">
+    <div class="about-content">
+      <h2>About Us</h2>
+      <p>
+        At <strong>LushLocks</strong>, we believe that every strand deserves care and confidence.
+        Our hair care range is designed to revive, nourish, and empower — bringing out your natural shine.
+        With gentle ingredients and love in every bottle, we help you embrace the beauty you already own.
+      </p>
+    <button onclick="window.location.href ='aboutus.html'">Learn More</button>
+    </div>
+  </div>
+</section>
+ <!-- contact&footer -->
+ <footer class="footer mt-5">
+ <footer>
+   
+    <!-- Header Section -->
+  <section class="section1">
+    <h2>#Let's_talk</h2>
+    <p>LEAVE A MESSAGE, We love to hear from you!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section-1" id="contact">
+    <div class="details">
+      <span>GET IN TOUCH</span>
+      <h2>Visit one of our agency locations or contact us today</h2>
+      <h3>Head Office</h3>
+      <ul class="icons">
+        <li><i class="fa fa-map"></i>Aptech Garden Center</li>
+        <li><i class="fa fa-instagram"></i>lushlocks@insta.com</li>
+        <li><i class="fa fa-envelope"></i>lushlocks@gmail.com</li>
+        <li><i class="fa fa-linkedin"></i>lushlocks@linkedin.com</li>
+      </ul>
+    </div>
+
+    <div class="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.9024867479393!2d67.0216660740121!3d24.867179844991266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e6b1566c46f%3A0x65318f4eb62c7aa8!2sAptech%20Computer%20Education%20Garden%20Center!5e0!3m2!1sen!2s!4v1761004802210!5m2!1sen!2s"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+    <footer>
+     <!-- Newsletter -->
+    <div class="newsletter">
+      <h2>Sign Up For Newsletters</h2>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+       <a href="signup.html"><button type="submit">Sign Up</button></a> 
+      </form>
+    </div>
+   <!-- Footer Content (All in One Line) -->
+    <div class="footer-content">
+      <!-- Contact -->
+      <div class="footer-col contact" id="contact">
+        <h1 style="color: #00796b;font-family: cursive; font-weight: bold; bottom: 30px;">LushLocks</h1>
+        <p><strong>Address:</strong> Aptech Education Center, Garden Branch</p>
+        <p><strong>Phone:</strong>(+92) 01 2345 6789</p>
+        <p><strong>Hours:</strong> 10:00am - 12:00pm, Mon - Sat</p>
+        <div class="socials">
+          <i class="fa-brands fa-square-facebook" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-twitter" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-instagram" style="color: rgb(91, 6, 91)"></i>
+          <i class="fab fa-pinterest" style="color: red"></i>
+          <i class="fab fa-youtube" style="color:red"></i>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Delivery Information</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- My Account -->
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="#">View Cart</a></li>
+          <li><a href="#">My Wishlist</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Install App -->
+      <div class="footer-col">
+        <h3>Install App</h3>
+        <p>From App Store or Google Play</p>
+        <div class="app-buttons">
+          <img src="./app store.png" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="App Store">
+          <br>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="Google Play">
+        </div>
+        <p>Secured Payment Gateways</p>
+        <div class="payments">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom" style="background-color: #d9dada;">
+    © 2025. LushLocks LL — Your Trusted Partner for Hair Care Solutions and Styling Innovation.
+
+    </div>
+  </footer>
+    </footer>
+
+
+    <script>
+function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: rgb(167, 228, 167);
+            padding: 10px;
+        }
+
+        .signupform{
+            width: 400px;
+            background-color: rgb(233, 227, 227);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 8px 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .head{
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .userinput{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 15px 0;
+            border: 1px solid rgb(3, 75, 81);
+            border-radius: 6px;
+            transition: 0.2s ease-in-out;
+        }
+
+        .userinput:hover{
+            box-shadow: 0 0 10px gray;
+        }
+
+        span{
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .btn{
+            width: 100%;
+            padding: 12px;
+            background-color: rgb(123, 212, 122);
+            color: black;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(0,0,0,0.6);
+            margin-top: 10px;
+        }
+
+        .btn:hover{
+            background: rgb(85, 203, 97);
+        }
+
+        .link{
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: black;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* 📱 Responsive for mobile */
+        @media (max-width: 480px){
+            .signupform{
+                width: 100%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px){
+            .signupform{
+                width: 70%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="signupform">
+
+        <h1 class="head">Sign_Up</h1>
+
+        <label for="username" id="label">User Name:</label>
+        <br>
+        <input type="text" class="userinput" id="username" placeholder="Enter Name" required>
+        <br>
+        <label for="email" id="label">Email:</label>
+        <br>
+        <input type="email" class="userinput" id="email" placeholder="Enter Email" required>
+        <br>
+        <label for="password" id="label">Password:</label>
+        <br>
+        <input type="password" class="userinput" id="password" placeholder="Enter Password" required>
+        <br>
+        <label for="confirmpassword" id="label">Confirm Password:</label>
+        <br>
+        <input type="password" class="userinput" id="confirmpassword" placeholder="Enter confirm password" required>
+        <br>
+        <span class="span">Show password<input type="checkbox" id="cb"></span>
+        <br>
+        <button class="btn" id="btn">SignUp</button>
+        
+        <a class="link" href="login.html">you have an account</a>
+        
+    </div>
+    <script src="signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Straightener & dryer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <style>
+    body{
+        background-color:rgb(238, 226, 226);
+    }
+    /* Navbar */
+.navbar{
+  width:100%;
+  background:rgba(158, 225, 186, 0.795);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px; 
+  position: relative;
+  z-index:1000;
+}
+
+/* Default for laptops/PCs */
+.logo img {
+  height: 25vh;
+  margin-top: 5px;
+  margin-left: 10px;
+  transition: height 0.3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .logo img {
+    height: 10vh;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .logo img {
+    height: 8vh;
+  }
+}
+
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.nav-links a{
+  color:black;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:bisque;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-btn{
+  cursor:pointer;
+  color:black;
+  font-size:16px;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:#2f4f41;
+  top:30px;
+  left:0;
+  min-width:160px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.dropdown-content a{
+  display:block;
+  font-size: 16px;
+  padding:10px;
+  color:white;
+}
+
+.dropdown-content a:hover{
+  background:bisque;
+  color:#2f4f41;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+.signup-btn{
+  background:rgb(80, 186, 80);
+  color:#f7fbf9;
+  padding:8px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  white-space:nowrap;
+  border: 1px solid black;
+}
+
+.signup-btn:hover{
+  background:white;
+  color: black;
+}
+
+.menu-toggle{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:black;
+}
+
+.mobile-menu{
+  width:100%;
+  background:#2f4f41;
+  display:none;
+  flex-direction:column;
+  padding:15px;
+  gap:15px;
+  position:absolute;
+  top:70px;   
+  left:0;
+  z-index:999;
+}
+
+.mobile-dropdown{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mobile-dropdown a{
+  padding:8px 0;
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+}
+
+.mobile-dropdown a:hover{
+  color:bisque;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  .signup-btn{
+    margin-right:0;
+  }
+}
+    .banner-container {
+  position: relative; 
+  width: 100%;
+}
+
+.banner {
+  width: 100%;
+  height:40vh;
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  border: 2px solid black;
+}
+.img{
+     width: 100%;
+    height: 220px;
+    border-radius: 10px;
+}
+.img:hover{
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.card:hover{
+     transform: scale(1.03);
+     opacity: 0.9;
+    z-index: 1;
+}
+ /* Newsletter Section */
+    .newsletter {
+      background: seagreen;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter span {
+      color: #ffb100;
+      font-weight: 600;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 12px 15px;
+      border: none;
+      width: 300px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #009688;
+    }
+
+      /* Footer Content - One Line */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+      }
+      .display{
+        display: none;
+      }
+ </style>
+    
+</head>
+<body>
+    <!-- navbar -->
+ <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo"><img  src="./bg removed logo.png" alt=""></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <span class="dropdown-btn">Products ▾</span>
+        <div class="dropdown-content">
+          <a href="shampo&conditioner.html">Shampoos</a>
+          <a href="shampo&conditioner.html">Conditioners</a>
+          <a href="hairoil&serum.html">Hair Oils</a>
+          <a href="hairoil&serum.html">Serums</a>
+          <a href="haircream&mask.html">Masks</a>
+          <a href="straightener&dryer.html">Dryers</a>
+          <a href="haircream&mask.html">Creams</a>
+          <a href="caps&massagers.html">Spa caps</a>
+          <a href="caps&massagers.html">Massagers</a>
+          <a href="curler&heatprotectantspray.html">Heat Protectant Sprays</a>
+          <a href="brands.html">Top selling product</a>
+
+
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+       <a href="remedies.html">Home Remedies</a>
+    </div>
+
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </nav>
+
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+
+    <div class="mobile-dropdown">
+    
+      <a href="shampo&conditioner.html">Shampoos & Conditioners</a>
+      <a href="haircream&mask.html">Hair masks and creams</a>
+      <a href="hairoil&serum.html">Hair Oils & serums</a>
+      <a href="straightener&dryer.html">Hair straightener & Dryer</a>
+      <a href="curler&heatprotectantspray.html">Hair Protectant Spray & Curler</a>
+      <a href="caps&massagers.html">Hair massager & Spa caps</a>
+      <a href="brands.html">Top selling Brands</a>
+
+    </div>
+    <a href="remedies.html" style="color: white;">Home Remedies</a>
+    <a href="#contact" style="color: white;">Contact</a>
+    <a href="#about" style="color: white;">About Us</a>
+  </div>
+  <div class="container-fluid banner-container">
+  <img class="banner" src="Straightener & dryers.png" alt="Banner">
+ 
+</div>
+   <div class="container mt-5">
+  <div class="row g-4">
+
+    <!-- 1 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener1.webp" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Rimegton curler</p>
+          <p class="para1 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair ...</p>
+          <p style="font-size:14px; font-weight:bold;">price:6750/-only</p>
+          <button class="toggle1 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener2.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Tresemme Keratin Smooth curler</p>
+          <p class="para2 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:6660/-only</p>
+          <button class="toggle2 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer7.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Panasonic Tea Tree Dryer</p>
+          <p class="para3 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:3500/-only</p>
+          <button class="toggle3 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener3.webp" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Rimegton curler</p>
+          <p class="para4 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5999/-only</p>
+          <button class="toggle4 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer6.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Luseta Biotin Dryer</p>
+          <p class="para5 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5000/-only</p>
+          <button class="toggle5 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer5.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">iba Black Seed Therapy Dryer</p>
+          <p class="para6 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:4999/-only</p>
+          <button class="toggle6 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener4.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Keune Hair Curler</p>
+          <p class="para7 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5699/-only</p>
+          <button class="toggle7 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener5.webp" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Remington Curler</p>
+          <p class="para8 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5000/-only</p>
+          <button class="toggle8 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer4.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Saveerian Curler</p>
+          <p class="para9 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5999/-only</p>
+          <button class="toggle9 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="dryer3.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Xaxameen Dryer</p>
+          <p class="para10 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:3500/-only</p>
+          <button class="toggle10 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener6.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">L'Oreal Paris Curler</p>
+          <p class="para11 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:6500/-only</p>
+          <button class="toggle11 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener7.webp" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">SalonSky Curler</p>
+          <p class="para12 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5999/-only</p>
+          <button class="toggle12 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener8.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Kareemin'Orealiry Curler</p>
+          <p class="para13 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5000/-only</p>
+          <button class="toggle13 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener9.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Remington'thbilon Curler</p>
+          <p class="para14 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:3000/-only</p>
+          <button class="toggle14 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener10.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">KeMeii curler</p>
+          <p class="para15 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:4599/-only</p>
+          <button class="toggle15 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer2.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Kemev Dryer</p>
+          <p class="para16 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5000/-only</p>
+          <button class="toggle16 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer10.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">SonakPro Dryer</p>
+          <p class="para17 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:8000/-only</p>
+          <button class="toggle17 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer1.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Hivaneen'Orreallereal Dryer</p>
+          <p class="para18 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5000/-only</p>
+          <button class="toggle18 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer8.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Kemei-8024 Roller</p>
+          <p class="para19 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5999/-only</p>
+          <button class="toggle19 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./straightener12.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Kemevii heating hair comb</p>
+          <p class="para20 display" style="font-size:14px;">User manual:<br>1. Use on towel-dried hair...</p>
+          <p style="font-size:14px; font-weight:bold;">price:4999/-only</p>
+          <button class="toggle20 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21 -->
+    <div class="col-6 col-md-6 col-lg-3">
+      <div class="card" style="background-color:#d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+        <img src="./dryer9.jfif" class="img" alt="">
+        <div class="card-body">
+          <p style="font-size:10px;">Pisllips Dryer</p>
+          <p class="para21 display" style="font-size:14px;">User manual:<br>1. Section hair evenly...</p>
+          <p style="font-size:14px; font-weight:bold;">price:5999/-only</p>
+          <button class="toggle21 btn btn-success">Learn more</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+ <!-- Newsletter -->
+    <div class="newsletter mt-5">
+      <h2>Sign Up For Newsletters</h2>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+   <!-- Footer Content (All in One Line) -->
+    <div class="footer-content">
+      <!-- Contact -->
+      <div class="footer-col contact" id="contact">
+        <h1 style="color: #00796b;font-family: cursive; font-weight: bold; bottom: 30px;">LushLocks</h1>
+        <p><strong>Address:</strong> Aptech Education Center, Garden Branch</p>
+        <p><strong>Phone:</strong>(+92) 01 2345 6789</p>
+        <p><strong>Hours:</strong> 10:00am - 12:00pm, Mon - Sat</p>
+        <div class="socials">
+          <i class="fa-brands fa-square-facebook" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-twitter" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-instagram" style="color: rgb(91, 6, 91)"></i>
+          <i class="fab fa-pinterest" style="color: red"></i>
+          <i class="fab fa-youtube" style="color:red"></i>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Delivery Information</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- My Account -->
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="#">Sign In</a></li>
+          <li><a href="#">View Cart</a></li>
+          <li><a href="#">My Wishlist</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Install App -->
+      <div class="footer-col">
+        <h3>Install App</h3>
+        <p>From App Store or Google Play</p>
+        <div class="app-buttons">
+          <img src="./app store.png" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="App Store">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+        </div>
+        <p>Secured Payment Gateways</p>
+        <div class="payments">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom" style="background-color: #d9dada;">
+    © 2025. LushLocks LL — Your Trusted Partner for Hair Care Solutions and Styling Innovation.
+
+    </div>
+  </footer>
+    </footer>
+
+
+
+    <script>
+   function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+     $(document).ready(function(){
+            $('.toggle1').click(function(){
+                $(".para1").toggle();
+            })
+              $('.toggle2').click(function(){
+                $(".para2").toggle();
+            })
+             $('.toggle3').click(function(){
+                $(".para3").toggle();
+            })
+             $('.toggle4').click(function(){
+                $(".para4").toggle();
+            })
+             $('.toggle5').click(function(){
+                $(".para5").toggle();
+            })
+            $('.toggle6').click(function(){
+                $(".para6").toggle();
+            })
+             $('.toggle7').click(function(){
+                $(".para7").toggle();
+            })
+             $('.toggle8').click(function(){
+                $(".para8").toggle();
+            })
+              $('.toggle9').click(function(){
+                $(".para9").toggle();
+            })
+            $('.toggle10').click(function(){
+                $(".para10").toggle();
+            })
+             $('.toggle11').click(function(){
+                $(".para11").toggle();
+            })
+             $('.toggle12').click(function(){
+                $(".para12").toggle();
+            })
+             $('.toggle13').click(function(){
+                $(".para13").toggle();
+            })
+              $('.toggle14').click(function(){
+                $(".para14").toggle();
+            })
+             $('.toggle15').click(function(){
+                $(".para15").toggle();
+            })
+             $('.toggle16').click(function(){
+                $(".para16").toggle();
+            })
+             $('.toggle17').click(function(){
+                $(".para17").toggle();
+            })
+            $('.toggle18').click(function(){
+                $(".para18").toggle();
+            })
+             $('.toggle19').click(function(){
+                $(".para19").toggle();
+            })
+             $('.toggle20').click(function(){
+                $(".para20").toggle();
+            })
+              $('.toggle21').click(function(){
+                $(".para21").toggle();
+            })
+            
+})
+      </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#Brands</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+<style>
+    body{
+      background-color: rgb(247,233,215);
+    }
+    /* Navbar */
+/* Navbar */
+.navbar{
+  width:100%;
+  background:rgba(158, 225, 186, 0.795);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px; 
+  position: relative;
+  z-index:1000;
+}
+
+/* Default for laptops/PCs */
+.logo img {
+  height: 25vh;
+  margin-top: 5px;
+  margin-left: 10px;
+  transition: height 0.3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .logo img {
+    height: 10vh;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .logo img {
+    height: 8vh;
+  }
+}
+
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.nav-links a{
+  color:black;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:bisque;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-btn{
+  cursor:pointer;
+  color:black;
+  font-size:16px;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:#2f4f41;
+  top:30px;
+  left:0;
+  min-width:160px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.dropdown-content a{
+  display:block;
+  font-size: 16px;
+  padding:10px;
+  color:white;
+}
+
+.dropdown-content a:hover{
+  background:bisque;
+  color:#2f4f41;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+.signup-btn{
+  background:rgb(80, 186, 80);
+  color:#f7fbf9;
+  padding:8px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  white-space:nowrap;
+  border: 1px solid black;
+}
+
+.signup-btn:hover{
+  background:white;
+  color: black;
+}
+
+.menu-toggle{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:black;
+}
+
+.mobile-menu{
+  width:100%;
+  background:#2f4f41;
+  display:none;
+  flex-direction:column;
+  padding:15px;
+  gap:15px;
+  position:absolute;
+  top:70px;   
+  left:0;
+  z-index:999;
+}
+
+.mobile-dropdown{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mobile-dropdown a{
+  padding:8px 0;
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+}
+
+.mobile-dropdown a:hover{
+  color:bisque;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  .signup-btn{
+    margin-right:0;
+  }
+}
+/* Container for the horizontal scroll */
+.brand-container {
+  display: flex;
+  overflow-x: auto;      
+  white-space: nowrap;   
+  padding: 10px;
+  background: #f6f4f6;
+  scrollbar-width: thin; 
+}
+
+/* Hide scrollbar for Webkit (optional) */
+.brand-container::-webkit-scrollbar {
+  height: 8px;
+}
+.brand-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+/* Each logo */
+.brand-logo {
+  flex: 0 0 auto;
+  width: 250px;
+  margin-right: 100px;
+  cursor: pointer;
+  justify-content: space-between;
+}
+.brand-logo img{
+  width: 60%;
+  display: block;
+  border-radius: 4px;
+margin-top: 10px;
+}
+#loreal{
+    margin-top: 20px;
+}
+#tressme{
+    margin-top: 20px; 
+}
+/* Products section */
+.products {
+  margin-top: 20px;
+
+}
+
+.product {
+  display: none;
+  padding: 8px;
+  border: 1px solid #ccc;
+  margin: 5px 0;
+  background: #fff;
+  border-radius: 4px;
+}
+.img{
+     width: 100%;
+    height: 200px;
+    border-radius: 10px;
+}
+.img:hover{
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.card:hover{
+     transform: scale(1.03);
+     opacity: 0.9;
+    z-index: 1;
+}
+.btn-danger{
+border-radius: 10%;
+font-size: larger;
+font-family: cursive;
+background-color: #038d76;
+
+}
+.fa-star{
+  color: rgb(143, 143, 44);
+}
+.card-body{
+  height: 180px;
+  background-color: #f9d2cc;
+}
+ /* Newsletter Section */
+    .newsletter {
+      background: seagreen;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter span {
+      color: #ffb100;
+      font-weight: 600;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 12px 15px;
+      border: none;
+      width: 300px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #009688;
+    }
+
+      /* Footer Content - One Line */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo"><img  src="./bg removed logo.png" alt=""></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <span class="dropdown-btn">Products ▾</span>
+        <div class="dropdown-content">
+          <a href="shampo&conditioner.html">Shampoos</a>
+          <a href="shampo&conditioner.html">Conditioners</a>
+          <a href="hairoil&serum.html">Hair Oils</a>
+          <a href="hairoil&serum.html">Serums</a>
+          <a href="haircream&mask.html">Masks</a>
+          <a href="straightener&dryer.html">Dryers</a>
+          <a href="haircream&mask.html">Creams</a>
+          <a href="caps&massagers.html">Spa caps</a>
+          <a href="caps&massagers.html">Massagers</a>
+          <a href="curler&heatprotectantspray.html">Heat Protectant Sprays</a>
+          <a href="brands.html">Top selling product</a>
+
+
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+       <a href="remedies.html">Home Remedies</a>
+    </div>
+
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </nav>
+
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+
+    <div class="mobile-dropdown">
+    
+      <a href="shampo&conditioner.html">Shampoos & Conditioners</a>
+      <a href="haircream&mask.html">Hair masks and creams</a>
+      <a href="hairoil&serum.html">Hair Oils & serums</a>
+      <a href="straightener&dryer.html">Hair straightener & Dryer</a>
+      <a href="curler&heatprotectantspray.html">Hair Protectant Spray & Curler</a>
+      <a href="caps&massagers.html">Hair massager & Spa caps</a>
+      <a href="brands.html">Top selling Brands</a>
+
+    </div>
+    <a href="remedies.html" style="color: white;">Home Remedies</a>
+    <a href="#contact" style="color: white;">Contact</a>
+    <a href="#about" style="color: white;">About Us</a>
+  </div>
+   <div class="slider-container d-none d-lg-block mt-5">
+      
+  <div class="left-slide">
+    <div style="background-color: #d0220b">
+      <h1>Revlon</h1>
+      <p>“Where beauty meets confidence.”</p>
+    </div>
+    <div style="background-color: #696363">
+      <h1>Remington</h1>
+      <p>“Style Your Story.”</p>
+    </div>
+    <div style="background-color: #e2c90a">
+      <h1>Pantene</h1>
+      <p>“Power your shine with Pantene.”</p>
+    </div>
+    <div style="background-color: #eb7abf">
+      <h1>Loreal Paris</h1>
+      <p>“Because you’re worth it.”</p>
+    </div>
+  </div>
+
+  <div class="right-slide">
+    <div style="background-image: url('./loreal3.jpg')"></div>
+    <div style="background-image: url('./pantene3.jpg')"></div>
+    <div style="background-image: url('./remingtonn.png')"></div>
+    <div style="background-image: url('./revlonn2.png')"></div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="down-button">
+      <i class="fas fa-arrow-down"></i>
+    </button>
+    <button class="up-button">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div>
+
+</div>
+
+<h2 style="font-family: cursive; font-size:45px; margin-left: 10px;"> Shop By Brands</h2>
+<div class="brand-container" style="background-color:#faa4c6; margin-left: 10px;">
+  <a href="lo'real.html"><div class="brand-logo" data-brand="brand1"><img id="loreal" src="./loreal-removebg-preview (1).png" alt="Brand 1"></div></a>
+ <a href="meclay.html"><div class="brand-logo" data-brand="brand2"><img src="./meclayLogo.png" alt="Brand 2"></div></a>
+ <a href="dove.html"><div class="brand-logo" data-brand="brand3"><img src="./dove-removebg-preview.png" alt="Brand 3"></div></a> 
+  <a href="tresemme.html"><div class="brand-logo" data-brand="brand4"><img id="tressme" src="./teressme-removebg-preview.png" alt="Brand 4"></div></a>
+ <a href="pantene.html"><div class="brand-logo" data-brand="brand5"><img id="pantene" src="./pantene_logo2-removebg-preview.png"alt="Brand 5"></div></a>
+  <a href="remington.html"><div class="brand-logo" data-brand="brand6"><img src="./remington-removebg-preview.png "alt="Brand 6"></div></a>
+  <a href="revlon.html"><div class="brand-logo" data-brand="brand7"><img  src="./revlon-removebg-preview.png" alt="Brand 7"></div></a>
+</div>
+
+<div class="products">
+  <div class="product" data-brand="brand1">Brand 1 - Product A</div>
+  <div class="product" data-brand="brand1">Brand 1 - Product B</div>
+  <div class="product" data-brand="brand2">Brand 2 - Product A</div>
+  <div class="product" data-brand="brand2">Brand 2 - Product B</div>
+  <div class="product" data-brand="brand3">Brand 3 - Product A</div>
+  <div class="product" data-brand="brand3">Brand 3 - Product B</div>
+  <div class="product" data-brand="brand4">Brand 4 - Product A</div>
+  <div class="product" data-brand="brand4">Brand 4 - Product B</div>
+  <div class="product" data-brand="brand5">Brand 5 - Product A</div>
+  <div class="product" data-brand="brand5">Brand 5 - Product B</div>
+  <div class="product" data-brand="brand6">Brand 6 - Product A</div>
+  <div class="product" data-brand="brand6">Brand 6 - Product B</div>
+  <div class="product" data-brand="brand7">Brand 7 - Product A</div>
+  <div class="product" data-brand="brand7">Brand 7 - Product B</div>
+</div>
+<div class="container-fluid">
+  <h1 class="text-center" style="font-family: cursive; font-size: 50px;color: #ccc;background-color: black;">
+    -------Top Trending Products-------
+  </h1>
+
+  <div class="container mt-5">
+    <div class="row g-4">
+
+      <!-- CARD 1 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./lorial sh&con2.jpg" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">L'Oreal Paris Elvive Hyaluron Plum Shapoo & Conditioner Set-25.2 fl oz✨...
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>75 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:1450/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./massager1.jpg" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Aveda – Scalp Solutions Stimulating Scalp Massager...
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-light fa-star"></i>186 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:2660/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./dryer7.jfif" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Parasonic Dryer — Fast-dry power for smooth, frizz-free hair...
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:15,000/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- card 4 -->
+<div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./oil&serum.jpg" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">L'Oreal Paris Extraordinary Hair Nourishing Oil For All Hair... 
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:900/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- card 5 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./serum3.jpg" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Dove Hair Serum Expert Says These Hair Growth Serum Give Thinning strands a Boost... 
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:19,99/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- card 6 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./fino.webp" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Shiseido Fino Premium Touch Hair Mask✨...
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:5000/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- card 7 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="spray1.jfif" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">TRESemme Spray... 
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:999/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- card 8 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="curler8.jfif" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Nanoe moisture technology...
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:14,000//-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- card 9 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./meclayshampoo&con.jpg" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Maclay London Hair Shampoo& Conditioner transform your Hair,sulfate free formula✨... 
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:2200/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+        <!-- card 10 -->
+      </div><div class="col-12 col-sm-6 col-md-4">
+        <div class="card" style="background-color: #d1e6db; box-shadow:1px 1px 0px 1px #333434;">
+          <img src="./conditioner6.jpg" class="img card-img-top" alt="">
+          <div class="card-body">
+            <p style="font-size:10px;">Miracle Rescue 3-in-1 Multi-Tasking Leave-in or Rinse Off Conditioner✨... 
+              <br><br>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews
+            </p>
+            <p style="font-size: 14px;font-weight: bold;">price:1250/-only</p>
+            <button class="btn btn-danger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+  </div>
+</div>
+
+<!-- Newsletter -->
+    <div class="newsletter mt-5">
+      <h2>Sign Up For Newsletters</h2>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+   <!-- Footer Content (All in One Line) -->
+    <div class="footer-content">
+      <!-- Contact -->
+      <div class="footer-col contact" id="contact">
+        <h1 style="color: #00796b;font-family: cursive; font-weight: bold; bottom: 30px;">LushLocks</h1>
+        <p><strong>Address:</strong> Aptech Education Center, Garden Branch</p>
+        <p><strong>Phone:</strong>(+92) 01 2345 6789</p>
+        <p><strong>Hours:</strong> 10:00am - 12:00pm, Mon - Sat</p>
+        <div class="socials">
+          <i class="fa-brands fa-square-facebook" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-twitter" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-instagram" style="color: rgb(91, 6, 91)"></i>
+          <i class="fab fa-pinterest" style="color: red"></i>
+          <i class="fab fa-youtube" style="color:red"></i>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Delivery Information</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- My Account -->
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="#">Sign In</a></li>
+          <li><a href="#">View Cart</a></li>
+          <li><a href="#">My Wishlist</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Install App -->
+      <div class="footer-col">
+        <h3>Install App</h3>
+        <p>From App Store or Google Play</p>
+        <div class="app-buttons">
+          <img src="./app store.png" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="App Store">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+        </div>
+        <p>Secured Payment Gateways</p>
+        <div class="payments">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom" style="background-color: #d9dada;">
+    © 2025. LushLocks LL — Your Trusted Partner for Hair Care Solutions and Styling Innovation.
+
+    </div>
+  </footer>
+    </footer>
+<script>
+const logos = document.querySelectorAll('.brand-logo');
+const products = document.querySelectorAll('.product');
+
+// Click logo to show products
+logos.forEach(logo => {
+  logo.addEventListener('click', () => {
+    const brand = logo.dataset.brand;
+    products.forEach(p => {
+      p.style.display = p.dataset.brand === brand ? 'block' : 'none';
+    });
+  });
+});
+
+   function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+    
+</script>
+ <script src="script.js"></script>
+</body>
+</html>

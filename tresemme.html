@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+  
+    <style>
+       body {
+    background-color: rgb(181, 198, 178);
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar{
+  width:100%;
+  background:rgba(158, 225, 186, 0.795);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px; 
+  position: relative;
+  z-index:1000;
+}
+
+/* Default for laptops/PCs */
+.logo img {
+  height: 25vh;
+  margin-top: 5px;
+  margin-left: 10px;
+  transition: height 0.3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .logo img {
+    height: 10vh;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .logo img {
+    height: 8vh;
+  }
+}
+
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.nav-links a{
+  color:black;
+  text-decoration:none;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:bisque;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-btn{
+  cursor:pointer;
+  color:black;
+  font-size:16px;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:#2f4f41;
+  top:30px;
+  left:0;
+  min-width:160px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.dropdown-content a{
+  display:block;
+  font-size: 16px;
+  padding:10px;
+  color:white;
+}
+
+.dropdown-content a:hover{
+  background:bisque;
+  color:#2f4f41;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+.signup-btn{
+  background:rgb(80, 186, 80);
+  color:#f7fbf9;
+  padding:8px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  white-space:nowrap;
+  border: 1px solid black;
+}
+
+.signup-btn:hover{
+  background:white;
+  color: black;
+}
+
+.menu-toggle{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:black;
+}
+
+.mobile-menu{
+  width:100%;
+  background:#2f4f41;
+  display:none;
+  flex-direction:column;
+  padding:15px;
+  gap:15px;
+  position:absolute;
+  top:70px;   
+  left:0;
+  z-index:999;
+}
+
+.mobile-dropdown{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mobile-dropdown a{
+  padding:8px 0;
+  text-decoration:none;
+  color:white;
+  font-size:15px;
+}
+
+.mobile-dropdown a:hover{
+  color:bisque;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  .signup-btn{
+    margin-right:0;
+  }
+}
+
+/* Banner images */
+.imgtresemme, .imghair, .benefit img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Product cards container */
+.container.d-flex {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Product card */
+.card {
+    width: 18rem;
+    background-color: #d1e6db;
+    box-shadow: 1px 1px 0px 1px #333434;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+    z-index: 1;
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.card-body {
+   height: auto; 
+   background-color: rgb(253, 241, 223); }
+
+/* Add to Cart Button */
+.btn-danger {
+    border-radius: 10%;
+    font-size: 1rem;
+    font-family: cursive;
+    background-color: #038d76;
+    width: 100%;
+}
+.btn-danger:hover {
+   opacity: 0.9;
+    transform: scale(1.05); }
+
+/* Newsletter Section */
+    .newsletter {
+      background: seagreen;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .newsletter span {
+      color: #ffb100;
+      font-weight: 600;
+    }
+
+    .newsletter form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 12px 15px;
+      border: none;
+      width: 300px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #009688;
+    }
+
+      /* Footer Content - One Line */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      font-weight: bold;
+      padding: 50px 8%;
+       background: #b9d2a3;
+      gap: 20px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      font-size: 2.1rem;
+      color: #000;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #1b1919;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact strong {
+      color: #000;
+    }
+
+    .socials i {
+      margin-right: 10px;
+    
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .payments img {
+      height: 35px;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      background: #f0f0f0;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    @media (max-width: 900px) {
+      .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-col {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+
+    
+
+    </style>
+</head>
+<body>
+   <!-- navbar -->
+   <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="logo"><img  src="./bg removed logo.png" alt=""></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <span class="dropdown-btn">Products ▾</span>
+        <div class="dropdown-content">
+          <a href="shampo&conditioner.html">Shampoos</a>
+          <a href="shampo&conditioner.html">Conditioners</a>
+          <a href="hairoil&serum.html">Hair Oils</a>
+          <a href="hairoil&serum.html">Serums</a>
+          <a href="haircream&mask.html">Masks</a>
+          <a href="straightener&dryer.html">Dryers</a>
+          <a href="haircream&mask.html">Creams</a>
+          <a href="caps&massagers.html">Spa caps</a>
+          <a href="caps&massagers.html">Massagers</a>
+          <a href="curler&heatprotectantspray.html">Heat Protectant Sprays</a>
+          <a href="brands.html">Top selling product</a>
+
+
+        </div>
+      </div>
+
+      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+       <a href="remedies.html">Home Remedies</a>
+    </div>
+
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </nav>
+
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+
+    <div class="mobile-dropdown">
+    
+      <a href="shampo&conditioner.html">Shampoos & Conditioners</a>
+      <a href="haircream&mask.html">Hair masks and creams</a>
+      <a href="hairoil&serum.html">Hair Oils & serums</a>
+      <a href="straightener&dryer.html">Hair straightener & Dryer</a>
+      <a href="curler&heatprotectantspray.html">Hair Protectant Spray & Curler</a>
+      <a href="caps&massagers.html">Hair massager & Spa caps</a>
+      <a href="brands.html">Top selling Brands</a>
+
+    </div>
+    <a href="remedies.html" style="color: white;">Home Remedies</a>
+    <a href="#contact" style="color: white;">Contact</a>
+    <a href="#about" style="color: white;">About Us</a>
+  </div>
+  <!-- banners -->
+  <section class="banner mt-5 " id="tresemme-banner">
+    <div class="loreal">
+        <img class="imgtresemme" src="./tresemme.webp" alt="">
+    </div>
+  </section>
+ <div class="container d-flex justify-content-between mt-5">
+        <!-- first -->
+    <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro1.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Usa Shampoo 2 In 1 Cleanse Replenish 828 Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>75 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,519.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+ <!-- second -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro2.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Bundle-Pack of 2 Botanique Shampoo Nourish & Replenish-360Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-light fa-star"></i> 186 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,700.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+ <!-- third -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro3.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Shampoo Hydrate & Purify (Poland) 685Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,700.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- fourth -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro4.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Keratin Smooth Hair Mask-250ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>80 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,200.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- FIFTH -->
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro5.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Usa Conditioner Moisture Rich 280Z/828Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>233 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,539.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- sixth -->
+<div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro6.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Shampoo Colour Revitalize-360Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>333 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:930.00 /-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- seventh -->
+<div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro7.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Tandem<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>169 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:2,399.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- eighth -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+      <img style="background-color: #9d9c77;" src="./tresseme pro8.webp" class="img" alt="...">
+      <div class="card-body">
+        <p style="font-size:10px;">Tresemme - Hair Spray Freeze Hold (Poland) 400Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>383 reviews</p>
+        <p style="font-size: 14px;font-weight: bold;">price:2,150.00/-only</p>
+       <button class="btn btn-danger">Add to Cart</button>
+      </div>
+    </div>
+<!-- nine-->
+  <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro9.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Usa Shampoo Color Revitalize 28Oz/828Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>152 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,519.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- ten-->
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro10.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Usa Conditioner Color Revitalize 828Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>50 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,539.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- eleven -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro11.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme Usa Conditioner Flawless Curls 828Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>72 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,469.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- twelve -->
+
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro12.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Shampoo Color Revitalise (Poland) 685Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>202 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,700.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+ <div class="container d-flex justify-content-between mt-5">
+<!-- thirteen -->
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro13.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme - KS hair Serum - 100Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>50 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,750.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- fourteen -->
+ <div class="card" style="width: 18rem; box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro14.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Tresemme - Hair Spray Extra Hold (Poland) 400Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>72 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:2,150.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+<!-- fifteen -->
+
+ <div class="card" style="width: 18rem;box-shadow:1px 1px 0px 1px #333434;">
+  <img src="./tresseme pro12.webp" class="img" alt="...">
+  <div class="card-body">
+    <p style="font-size:10px;">Shampoo Color Revitalise (Poland) 685Ml<br> <br><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>202 reviews</p>
+    <p style="font-size: 14px;font-weight: bold;">price:1,700.00/-only</p>
+   <button class="btn btn-danger">Add to Cart</button>
+  </div>
+</div>
+</div>
+</div>
+  <section class="banner2 mt-5 " id="hair-banner">
+    <div class="hairtype">
+        <img class="imghair" src="./tresemme2.avif" alt="">
+    </div>
+     <div class="container-fluid benefit">
+<img  src="./benefits banner.png" alt="">
+</div>
+  </section>
+
+  <div class="info-tresemme">
+    <h5>Salon-Quality Confidence: Explore the Tresemmé Range in Pakistan at LushLocks</h5> <p>Tresemmé has long been a symbol of professional haircare made accessible for everyone. Trusted by stylists worldwide, Tresemmé brings salon-quality performance straight to your home. With advanced formulas inspired by the latest trends and technology, the brand helps you achieve smooth, strong, and beautifully styled hair every day. At LushLocks Pakistan, we proudly offer the complete Tresemmé collection — so you can get that just-stepped-out-of-the-salon look anytime you want.</p> <h5>Tresemmé Shampoo and Conditioner Pakistan – Professional Care for Every Hair Type</h5> <p>The Tresemmé shampoo Pakistan range is formulated to meet every hair need — from repairing damage and controlling frizz to adding volume and moisture. Each shampoo is enriched with high-performance ingredients that cleanse gently while protecting your hair’s natural strength and shine. Pair it with a Tresemmé conditioner Pakistan product for intense nourishment and manageability. Together, they deliver smooth, sleek, and resilient hair that’s easy to style and stunning to show off.</p> <h5>Tresemmé Styling and Treatment Products Pakistan – Your Salon Routine at Home</h5> <p>At LushLocks, we bring you authentic Tresemmé products Pakistan, trusted by professionals for their proven results. Explore a wide range of heat protectant sprays, serums, masks, and styling creams — all designed to give your hair the perfect finish. Whether you’re blow-drying, curling, or straightening, Tresemmé ensures your hair stays protected, polished, and full of life. Shop now at LushLocks and create flawless salon styles right at home.</p>
+    </div>
+    <!-- Newsletter -->
+    <div class="newsletter mt-5">
+      <h2>Sign Up For Newsletters</h2>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+   <!-- Footer Content (All in One Line) -->
+    <div class="footer-content">
+      <!-- Contact -->
+      <div class="footer-col contact" id="contact">
+        <h1 style="color: #00796b;font-family: cursive; font-weight: bold; bottom: 30px;">LushLocks</h1>
+        <p><strong>Address:</strong> Aptech Education Center, Garden Branch</p>
+        <p><strong>Phone:</strong>(+92) 01 2345 6789</p>
+        <p><strong>Hours:</strong> 10:00am - 12:00pm, Mon - Sat</p>
+        <div class="socials">
+          <i class="fa-brands fa-square-facebook" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-twitter" style="color: rgb(32, 93, 163)"></i>
+          <i class="fab fa-instagram" style="color: rgb(91, 6, 91)"></i>
+          <i class="fab fa-pinterest" style="color: red"></i>
+          <i class="fab fa-youtube" style="color:red"></i>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Delivery Information</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- My Account -->
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="#">Sign In</a></li>
+          <li><a href="#">View Cart</a></li>
+          <li><a href="#">My Wishlist</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Install App -->
+      <div class="footer-col">
+        <h3>Install App</h3>
+        <p>From App Store or Google Play</p>
+        <div class="app-buttons">
+          <img src="./app store.png" style="width: 133px;border-radius: 5px;box-shadow:1px 2px 1px 2px #000; margin-bottom: 10px;" alt="App Store">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+        </div>
+        <p>Secured Payment Gateways</p>
+        <div class="payments">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom" style="background-color: #d9dada;">
+    © 2025. LushLocks LL — Your Trusted Partner for Hair Care Solutions and Styling Innovation.
+
+    </div>
+  </footer>
+    </footer>
+
+
+   <script>
+   function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+  </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
